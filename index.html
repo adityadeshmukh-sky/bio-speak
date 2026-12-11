@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BioConnect — Animal Health &amp; Welfare Network</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'light-primary': '#005454',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#0B6E6E',
+            'light-on-primary-container': '#9DEDEC',
+            'light-secondary': '#3B6090',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#A5C8FF',
+            'light-on-secondary-container': '#2E5484',
+            'light-tertiary': '#7D3600',
+            'light-on-tertiary': '#FFFFFF',
+            'light-tertiary-container': '#A24800',
+            'light-on-tertiary-container': '#FFD7C3',
+            'light-error': '#BA1A1A',
+            'light-on-error': '#FFFFFF',
+            'light-error-container': '#FFDAD5',
+            'light-on-error-container': '#930009',
+            'light-background': '#F8F9FF',
+            'light-on-background': '#0B1C30',
+            'light-surface': '#F8F9FF',
+            'light-surface-dim': '#CBDBF5',
+            'light-surface-bright': '#F8F9FF',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#EFF4FF',
+            'light-surface-container': '#E5EEFF',
+            'light-surface-container-high': '#DCE9FF',
+            'light-surface-container-highest': '#D3E4FE',
+            'light-on-surface': '#0B1C30',
+            'light-surface-variant': '#DAE5E4',
+            'light-on-surface-variant': '#3E4948',
+            'light-outline': '#6E7979',
+            'light-outline-variant': '#BEC9C8',
+            'light-inverse-surface': '#213145',
+            'light-inverse-on-surface': '#EAF1FF',
+            'light-inverse-primary': '#84D4D3',
+            'light-success': '#006D30',
+            'light-on-success': '#FFFFFF',
+            'light-success-container': '#95F8A7',
+            'light-on-success-container': '#00210A',
+            'light-warning': '#904D00',
+            'light-on-warning': '#FFFFFF',
+            'light-warning-container': '#FFDCC3',
+            'light-on-warning-container': '#2F1500',
+            'dark-primary': '#84D4D3',
+            'dark-on-primary': '#003737',
+            'dark-primary-container': '#0B6E6E',
+            'dark-on-primary-container': '#9DEDEC',
+            'dark-secondary': '#A5C8FF',
+            'dark-on-secondary': '#00315E',
+            'dark-secondary-container': '#234A7A',
+            'dark-on-secondary-container': '#96BAF1',
+            'dark-tertiary': '#FFB68E',
+            'dark-on-tertiary': '#532200',
+            'dark-tertiary-container': '#A24800',
+            'dark-on-tertiary-container': '#FFD7C3',
+            'dark-error': '#FFB4AB',
+            'dark-on-error': '#690004',
+            'dark-error-container': '#930009',
+            'dark-on-error-container': '#FFDAD5',
+            'dark-background': '#031427',
+            'dark-on-background': '#D3E4FE',
+            'dark-surface': '#031427',
+            'dark-surface-dim': '#031427',
+            'dark-surface-bright': '#2A3A4F',
+            'dark-surface-container-lowest': '#000F21',
+            'dark-surface-container-low': '#0B1C30',
+            'dark-surface-container': '#102034',
+            'dark-surface-container-high': '#1B2B3F',
+            'dark-surface-container-highest': '#26364A',
+            'dark-on-surface': '#D3E4FE',
+            'dark-surface-variant': '#3E4948',
+            'dark-on-surface-variant': '#BEC9C8',
+            'dark-outline': '#889392',
+            'dark-outline-variant': '#3E4948',
+            'dark-inverse-surface': '#D3E4FE',
+            'dark-inverse-on-surface': '#213145',
+            'dark-inverse-primary': '#006A6A',
+            'dark-success': '#79DB8D',
+            'dark-on-success': '#003916',
+            'dark-success-container': '#005323',
+            'dark-on-success-container': '#95F8A7',
+            'dark-warning': '#FFB77D',
+            'dark-on-warning': '#4D2600',
+            'dark-warning-container': '#6E3900',
+            'dark-on-warning-container': '#FFDCC3',
+          },
+          borderRadius: {
+            'sm': '4px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '48px',
+            'page-margin': '24px',
+          },
+          fontFamily: {
+            'display': ['"Atkinson Hyperlegible"', 'sans-serif'],
+            'headline': ['"Atkinson Hyperlegible"', 'sans-serif'],
+            'title': ['"Lato"', 'sans-serif'],
+            'body': ['"Lato"', 'sans-serif'],
+            'label': ['"Lato"', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+            'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+            'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+            'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0.1px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+            'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '700' }],
+            'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+            'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '100ms',
+            'surface-enter': '220ms',
+            'surface-exit': '150ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+            'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lato:wght@400;700&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-surface-enter">
+
+  <!-- App Shell -->
+  <div id="app-shell" class="min-h-screen w-full overflow-x-hidden flex flex-col lg:flex-row">
+
+    <!-- Mobile Top Bar -->
+    <div id="mobile-topbar" class="lg:hidden flex items-center justify-between px-gutter-md py-gutter-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-b border-light-outline-variant dark:border-dark-outline-variant sticky top-0 z-30">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-md bg-gradient-to-br from-light-primary to-light-primary-container text-light-on-primary flex items-center justify-center shrink-0 shadow-sm">
+          <svg viewBox="0 0 32 32" class="w-5 h-5" fill="none" aria-hidden="true">
+            <circle cx="9.5" cy="11" r="2.3" fill="currentColor"/>
+            <circle cx="16" cy="8.5" r="2.3" fill="currentColor"/>
+            <circle cx="22.5" cy="11" r="2.3" fill="currentColor"/>
+            <path d="M16 14.5c-4.2 0-7 3-7 6.2 0 2.3 1.8 3.8 4.1 3.8 1.2 0 2-.4 2.9-.4s1.7.4 2.9.4c2.3 0 4.1-1.5 4.1-3.8 0-3.2-2.8-6.2-7-6.2z" fill="currentColor"/>
+            <path d="M11.5 20h2.2l1.3-2.4 1.8 4.2 1.3-1.8h2.4" stroke="#005454" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="font-headline text-headline-sm">BioConnect</span>
+      </div>
+      <div class="flex items-center gap-gutter-xs">
+        <button type="button" onclick="toggleTheme()" aria-label="Toggle color theme" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">
+          <span class="material-symbols-outlined text-title-md theme-icon" aria-hidden="true">dark_mode</span>
+        </button>
+        <button type="button" onclick="toggleMobileNav(true)" aria-label="Open navigation menu" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Backdrop -->
+    <div id="mobile-backdrop" onclick="toggleMobileNav(false)" class="hidden fixed inset-0 bg-black/40 z-40 lg:hidden"></div>
+
+    <!-- Persistent Left Navigation Rail -->
+    <aside id="sidebar-rail" class="fixed lg:sticky lg:top-0 lg:h-screen inset-y-0 left-0 z-50 w-64 shrink-0 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-r border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg transform -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-10 h-10 rounded-md bg-gradient-to-br from-light-primary to-light-primary-container text-light-on-primary flex items-center justify-center shrink-0 shadow-sm">
+              <svg viewBox="0 0 32 32" class="w-6 h-6" fill="none" aria-hidden="true">
+                <circle cx="9.5" cy="11" r="2.3" fill="currentColor"/>
+                <circle cx="16" cy="8.5" r="2.3" fill="currentColor"/>
+                <circle cx="22.5" cy="11" r="2.3" fill="currentColor"/>
+                <path d="M16 14.5c-4.2 0-7 3-7 6.2 0 2.3 1.8 3.8 4.1 3.8 1.2 0 2-.4 2.9-.4s1.7.4 2.9.4c2.3 0 4.1-1.5 4.1-3.8 0-3.2-2.8-6.2-7-6.2z" fill="currentColor"/>
+                <path d="M11.5 20h2.2l1.3-2.4 1.8 4.2 1.3-1.8h2.4" stroke="#005454" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <p class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">BioConnect</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Animal Health Network</p>
+            </div>
+          </div>
+          <button type="button" onclick="toggleTheme()" title="Toggle Light / Dark Mode" aria-label="Toggle color theme" class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">
+            <span class="material-symbols-outlined text-body-lg theme-icon" aria-hidden="true">dark_mode</span>
+          </button>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary navigation" class="flex flex-col gap-gutter-xs">
+          <button type="button" data-nav="dashboard" onclick="navigateTo('dashboard')" class="nav-item flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-left transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span class="font-body text-label-lg">Dashboard</span>
+          </button>
+          <button type="button" data-nav="biospeak" onclick="navigateTo('biospeak')" class="nav-item flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-left transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">graphic_eq</span>
+            <span class="font-body text-label-lg">BioSpeak AI</span>
+          </button>
+          <button type="button" data-nav="biomap" onclick="navigateTo('biomap')" class="nav-item flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-left transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">map</span>
+            <span class="font-body text-label-lg">BioMap</span>
+          </button>
+          <button type="button" data-nav="rescue" onclick="navigateTo('rescue')" class="nav-item flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-left transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">emergency</span>
+            <span class="font-body text-label-lg">Rescue Reports</span>
+          </button>
+          <button type="button" data-nav="ngo" onclick="navigateTo('ngo')" class="nav-item flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-left transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">apartment</span>
+            <span class="font-body text-label-lg">NGO Directory</span>
+          </button>
+          <button type="button" data-nav="community" onclick="navigateTo('community')" class="nav-item flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-left transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">forum</span>
+            <span class="font-body text-label-lg">Community</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Personal Profile & Account Security -->
+      <div class="pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-headline text-label-lg border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+            AR
+          </div>
+          <div class="min-w-0">
+            <p id="user-display-name" class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface truncate">Ananya Rao</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Google OAuth • Verified</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" onclick="navigateTo('dashboard')" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-primary dark:text-dark-primary border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">person</span>
+            <span class="font-body text-label-md">Profile</span>
+          </button>
+          <button type="button" onclick="navigateTo('auth')" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded text-light-error dark:text-dark-error hover:bg-light-error-container dark:hover:bg-dark-error-container hover:text-light-on-error-container dark:hover:text-dark-on-error-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">logout</span>
+            <span class="font-body text-label-md">Sign Out</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main id="main-workspace" class="flex-1 min-w-0 p-gutter-md lg:p-gutter-lg max-w-[1280px] mx-auto w-full">
+
+      <!-- ==================== VIEW 1: PERSONAL DASHBOARD ==================== -->
+      <section id="view-dashboard" class="bc-view flex flex-col gap-gutter-lg">
+        <header class="bc-hero-banner rounded-md p-gutter-md lg:p-gutter-lg border border-light-outline-variant dark:border-dark-outline-variant flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="inline-flex items-center gap-1.5 text-light-primary dark:text-dark-primary font-body text-label-md">
+              <span class="w-2 h-2 rounded-full bg-light-success dark:bg-dark-success"></span>
+              <span>Network Active • Bengaluru Ward 148</span>
+            </div>
+            <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+              Welcome back, Ananya
+            </h1>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Volunteer &amp; Pet Caregiver • Preferred language: English
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" onclick="navigateTo('biospeak')" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">graphic_eq</span>
+              <span class="font-body text-label-lg">Open BioSpeak AI</span>
+            </button>
+            <button type="button" onclick="navigateTo('rescue')" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-primary dark:text-dark-primary border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">emergency</span>
+              <span class="font-body text-label-lg">Log Rescue Report</span>
+            </button>
+            <button type="button" onclick="showToast('3 unread clinical & NGO updates displayed below.')" aria-label="3 unread notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+              <span class="absolute -top-1.5 -right-1.5 inline-flex items-center justify-center min-w-[20px] h-5 px-gutter-xs rounded-full bg-light-error text-light-on-error tabular-nums text-label-md">3</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Glanceable Key Metrics -->
+        <section aria-label="Account summary metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+          <article class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-xs">
+            <span class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">BioSpeak AI Analyses</span>
+            <p id="metric-analyses-count" class="font-headline text-headline-lg tabular-nums">18</p>
+            <span class="font-body text-body-sm text-light-success dark:text-dark-success">3 recordings this week</span>
+          </article>
+          <article class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-xs">
+            <span class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Saved Animal Profiles</span>
+            <p class="font-headline text-headline-lg tabular-nums">7</p>
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">2 active care follow-ups</span>
+          </article>
+          <article class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-xs">
+            <span class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Saved Shelters &amp; NGOs</span>
+            <p class="font-headline text-headline-lg tabular-nums">4</p>
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Within 6.5 km radius</span>
+          </article>
+          <article class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-xs">
+            <span class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Donations &amp; Volunteering</span>
+            <p class="font-headline text-headline-lg tabular-nums">₹4,500 • 12h</p>
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">3 official NGO receipts</span>
+          </article>
+        </section>
+
+        <!-- Row 2: BioSpeak AI Quick-Launch & Notifications -->
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-stretch">
+          <article class="bc-card xl:col-span-8 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-gutter-sm">
+              <div class="flex items-start gap-gutter-sm">
+                <div class="w-11 h-11 rounded-md bg-gradient-to-br from-light-primary to-light-secondary text-white flex items-center justify-center shrink-0 shadow-sm" aria-hidden="true">
+                  <svg viewBox="0 0 36 36" class="w-7 h-7" fill="none">
+                    <path d="M9 14L6 7l7 4h10l7-4-3 7c1.5 2 2 4.5 1.5 7-.8 4.2-4.8 7.5-10.5 7.5S8.3 25.2 7.5 21C7 18.5 7.5 16 9 14z" fill="currentColor" opacity="0.22"/>
+                    <path d="M9.5 14L7 7.5l6.5 3.5h9L29 7.5 26.5 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="14" cy="18" r="1.4" fill="currentColor"/>
+                    <circle cx="22" cy="18" r="1.4" fill="currentColor"/>
+                    <path d="M13 24c1.4-2 2.2-2 3 0s1.6 2 2.4 0 1.6-2 2.6 0" stroke="#9DEDEC" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div>
+                  <h2 class="font-headline text-headline-md">BioSpeak AI Assistant</h2>
+                  <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    Evidence-based acoustic &amp; posture interpretation in your preferred language.
+                  </p>
+                </div>
+              </div>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container shrink-0 self-start">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">fact_check</span>
+                <span class="font-body text-label-md">Behavioural evidence only</span>
+              </span>
+            </header>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+              <button type="button" onclick="navigateTo('biospeak'); startSimulatedMic()" class="bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-md flex items-center gap-gutter-sm text-left hover:bg-light-surface-container transition-colors">
+                <span class="w-9 h-9 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">mic</span>
+                </span>
+                <div>
+                  <p class="font-body text-label-lg">Record Sound</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Live microphone</p>
+                </div>
+              </button>
+              <button type="button" onclick="navigateTo('biospeak')" class="bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-md flex items-center gap-gutter-sm text-left hover:bg-light-surface-container transition-colors">
+                <span class="w-9 h-9 rounded bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload_file</span>
+                </span>
+                <div>
+                  <p class="font-body text-label-lg">Upload Audio</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">WAV, MP3, M4A</p>
+                </div>
+              </button>
+              <button type="button" onclick="navigateTo('biospeak')" class="bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-md flex items-center gap-gutter-sm text-left hover:bg-light-surface-container transition-colors">
+                <span class="w-9 h-9 rounded bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">videocam</span>
+                </span>
+                <div>
+                  <p class="font-body text-label-lg">Camera / Video</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Posture &amp; species ID</p>
+                </div>
+              </button>
+            </div>
+
+            <div class="bg-light-surface-container-low dark:bg-dark-surface-container rounded p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-mono text-mono-md text-light-primary dark:text-dark-primary tabular-nums">BS-2026-091</span>
+                  <span class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Domestic Cat • 14s Audio • 26 Hz</span>
+                </div>
+                <p class="font-body text-body-md">
+                  Possible calm baseline: steady 26 Hz purr cadence with relaxed ear posture; no vocal distress markers detected.
+                </p>
+              </div>
+              <button type="button" onclick="navigateTo('biospeak')" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-container shrink-0 font-body text-label-lg">
+                Ask BioSpeak
+              </button>
+            </div>
+          </article>
+
+          <article class="xl:col-span-4 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-headline-sm">Notifications &amp; Updates</h2>
+              <span class="font-body text-label-md text-light-primary dark:text-dark-primary">3 new</span>
+            </header>
+            <ul class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant flex-1 flex flex-col justify-between">
+              <li class="py-gutter-sm flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-light-warning dark:text-dark-warning shrink-0 mt-0.5" aria-hidden="true">inventory_2</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <p class="font-body text-body-md">Kaveri Stray Care Trust requested 12 kg puppy starter kibble.</p>
+                  <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">18 mins ago</span>
+                </div>
+              </li>
+              <li class="py-gutter-sm flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-light-error dark:text-dark-error shrink-0 mt-0.5" aria-hidden="true">emergency</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <p class="font-body text-body-md">Rescue #BC-408 routed to CUPA Trauma Unit for triage.</p>
+                  <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">2 hours ago</span>
+                </div>
+              </li>
+              <li class="py-gutter-sm flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-light-success dark:text-dark-success shrink-0 mt-0.5" aria-hidden="true">verified</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <p class="font-body text-body-md">Avian &amp; Wildlife Rescue Hub registration check completed.</p>
+                  <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Yesterday, 17:15</span>
+                </div>
+              </li>
+            </ul>
+          </article>
+        </section>
+
+        <!-- Row 3: Saved Animals & Nearby NGOs -->
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-stretch">
+          <div class="xl:col-span-8 flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-headline-md">Recently Explored &amp; Saved Animals</h2>
+              <button type="button" onclick="navigateTo('rescue')" class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-primary dark:text-dark-primary hover:underline">
+                <span>View all reports</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+              <article class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md overflow-hidden flex flex-col justify-between">
+                <div class="p-gutter-md flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">#BC-408</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container font-body text-label-md">Urgent triage</span>
+                  </div>
+                  <div class="w-full h-24 rounded bg-gradient-to-br from-light-error-container/40 to-light-surface-container-low dark:from-dark-error-container/30 dark:to-dark-surface-container flex items-center justify-center text-light-primary dark:text-dark-primary">
+                    <svg viewBox="0 0 64 48" class="w-14 h-12" fill="none" aria-hidden="true">
+                      <path d="M18 16L13 6l10 6h18l10-6-5 10c2 3 3 7 2 11-1.5 7-7.5 12-16 12s-14.5-5-16-12c-1-4 0-8 2-11z" fill="currentColor" opacity="0.16" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                      <circle cx="26" cy="24" r="2" fill="currentColor"/>
+                      <circle cx="38" cy="24" r="2" fill="currentColor"/>
+                      <ellipse cx="32" cy="29" rx="3" ry="2" fill="currentColor"/>
+                      <path d="M29 33c1.5 1.5 4.5 1.5 6 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                  <h3 class="font-headline text-headline-sm">Indian Pariah Dog</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Koramangala 4th Block • Mild right hind limp; rescue unit en route.</p>
+                </div>
+                <footer class="px-gutter-md py-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+                  <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Saved profile</span>
+                  <button type="button" onclick="inspectAnimal('#BC-408')" class="font-body text-label-md text-light-primary dark:text-dark-primary hover:underline">Inspect</button>
+                </footer>
+              </article>
+
+              <article class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md overflow-hidden flex flex-col justify-between">
+                <div class="p-gutter-md flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">#BC-392</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-body text-label-md">In rehab</span>
+                  </div>
+                  <div class="w-full h-24 rounded bg-gradient-to-br from-light-secondary-container/50 to-light-surface-container-low dark:from-dark-secondary-container/40 dark:to-dark-surface-container flex items-center justify-center text-light-secondary dark:text-dark-secondary">
+                    <svg viewBox="0 0 64 48" class="w-14 h-12" fill="none" aria-hidden="true">
+                      <ellipse cx="32" cy="26" rx="14" ry="15" fill="currentColor" opacity="0.16" stroke="currentColor" stroke-width="2"/>
+                      <path d="M20 14l4 4M44 14l-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                      <circle cx="26.5" cy="23" r="4" stroke="currentColor" stroke-width="1.8"/>
+                      <circle cx="37.5" cy="23" r="4" stroke="currentColor" stroke-width="1.8"/>
+                      <circle cx="26.5" cy="23" r="1.5" fill="currentColor"/>
+                      <circle cx="37.5" cy="23" r="1.5" fill="currentColor"/>
+                      <path d="M30 27l2 3 2-3z" fill="currentColor"/>
+                    </svg>
+                  </div>
+                  <h3 class="font-headline text-headline-sm">Spotted Owlet</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Protected wildlife • Location masked; wing recovery logged.</p>
+                </div>
+                <footer class="px-gutter-md py-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+                  <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Wildlife privacy</span>
+                  <button type="button" onclick="inspectAnimal('#BC-392')" class="font-body text-label-md text-light-primary dark:text-dark-primary hover:underline">Inspect</button>
+                </footer>
+              </article>
+
+              <article class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md overflow-hidden flex flex-col justify-between">
+                <div class="p-gutter-md flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">#BC-385</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container font-body text-label-md">Healthy check</span>
+                  </div>
+                  <div class="w-full h-24 rounded bg-gradient-to-br from-light-success-container/45 to-light-surface-container-low dark:from-dark-success-container/30 dark:to-dark-surface-container flex items-center justify-center text-light-success dark:text-dark-success">
+                    <svg viewBox="0 0 64 48" class="w-14 h-12" fill="none" aria-hidden="true">
+                      <path d="M18 17L15 7l9 6h16l9-6-3 10c2 3 2.5 7 1.5 11-1.5 6.5-7 11-15.5 11S18 34.5 16.5 28c-1-4-.5-8 1.5-11z" fill="currentColor" opacity="0.16" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                      <circle cx="26" cy="24" r="1.8" fill="currentColor"/>
+                      <circle cx="38" cy="24" r="1.8" fill="currentColor"/>
+                      <path d="M30 28l2 2 2-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M13 25h7M13 29h7M44 25h7M44 29h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                  <h3 class="font-headline text-headline-sm">Domestic Tabby Cat</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">HSR Layout • Post-vaccination calm vocalization recorded.</p>
+                </div>
+                <footer class="px-gutter-md py-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+                  <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Saved profile</span>
+                  <button type="button" onclick="inspectAnimal('#BC-385')" class="font-body text-label-md text-light-primary dark:text-dark-primary hover:underline">Inspect</button>
+                </footer>
+              </article>
+            </div>
+          </div>
+
+          <div class="xl:col-span-4 flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-headline-md">Nearby &amp; Saved NGOs</h2>
+              <button type="button" onclick="navigateTo('biomap')" class="font-body text-label-lg text-light-primary dark:text-dark-primary hover:underline">Open BioMap</button>
+            </div>
+            <div class="flex flex-col gap-gutter-sm flex-1 justify-between">
+              <article class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <h3 class="font-body text-title-md">Kaveri Stray Care Trust</h3>
+                    <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Indiranagar • 1.8 km • 80G &amp; Darpan</p>
+                  </div>
+                  <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary shrink-0" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+                </div>
+                <div class="flex items-center justify-between pt-gutter-xs">
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container font-body text-label-md">Verified organisation</span>
+                  <button type="button" onclick="navigateTo('ngo')" class="font-body text-label-md text-light-primary dark:text-dark-primary hover:underline">Official Profile</button>
+                </div>
+              </article>
+
+              <article class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <h3 class="font-body text-title-md">Avian &amp; Wildlife Rescue Hub</h3>
+                    <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Domlur • 4.2 km • AWBI Reg</p>
+                  </div>
+                  <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary shrink-0" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+                </div>
+                <div class="flex items-center justify-between pt-gutter-xs">
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-body text-label-md">Registration checked</span>
+                  <button type="button" onclick="navigateTo('ngo')" class="font-body text-label-md text-light-primary dark:text-dark-primary hover:underline">Official Profile</button>
+                </div>
+              </article>
+
+              <article class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <h3 class="font-body text-title-md">Prani Raksha Gaushala</h3>
+                    <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Whitefield • 6.4 km • Cattle &amp; Feed</p>
+                  </div>
+                  <span class="material-symbols-outlined text-title-md text-light-on-surface-variant shrink-0">bookmark</span>
+                </div>
+                <div class="flex items-center justify-between pt-gutter-xs">
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-warning-container dark:bg-dark-warning-container text-light-on-warning-container dark:text-dark-on-warning-container font-body text-label-md">Verification pending</span>
+                  <button type="button" onclick="navigateTo('ngo')" class="font-body text-label-md text-light-primary dark:text-dark-primary hover:underline">Official Profile</button>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- Row 4: History Tables -->
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-stretch">
+          <div class="xl:col-span-7 flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-md">Audio &amp; Video Analysis History</h2>
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Recent logs</span>
+            </div>
+            <div class="w-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md overflow-x-auto flex-1">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant">
+                  <tr>
+                    <th class="px-gutter-md py-gutter-sm font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Record ID</th>
+                    <th class="px-gutter-md py-gutter-sm font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Species / Input</th>
+                    <th class="px-gutter-md py-gutter-sm font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Behavioural Note</th>
+                    <th class="px-gutter-md py-gutter-sm font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Timestamp</th>
+                  </tr>
+                </thead>
+                <tbody id="dashboard-analysis-tbody" class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+                  <tr>
+                    <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-light-primary dark:text-dark-primary tabular-nums">BS-2026-091</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md">Domestic Cat • Audio (14s)</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Low-frequency purr; calm posture</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">10 Dec, 09:42</td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-light-primary dark:text-dark-primary tabular-nums">BS-2026-089</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md">Pariah Dog • Video (22s)</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Guard stance; weight-bearing limp</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">09 Dec, 18:15</td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-light-primary dark:text-dark-primary tabular-nums">BS-2026-084</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md">Spotted Owlet • Audio (9s)</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Short alert trill; wing-tuck normal</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">07 Dec, 11:04</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="xl:col-span-5 flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-md">Donation &amp; Volunteering</h2>
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Official NGO links</span>
+            </div>
+            <div class="w-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md overflow-x-auto flex-1">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant">
+                  <tr>
+                    <th class="px-gutter-md py-gutter-sm font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Organisation</th>
+                    <th class="px-gutter-md py-gutter-sm font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Contribution</th>
+                    <th class="px-gutter-md py-gutter-sm font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Date</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+                  <tr>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md">Kaveri Stray Care</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md tabular-nums">₹2,500 • Medical</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">05 Dec</td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md">CUPA Trauma Unit</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md tabular-nums">4h • Feeding Shift</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">02 Dec</td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md">Avian Rescue Hub</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md tabular-nums">₹2,000 • First-Aid</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">24 Nov</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ==================== VIEW 2: BIOSPEAK AI (WITH CHARACTER / MASCOT LOADER) ==================== -->
+      <section id="view-biospeak" class="bc-view hidden flex flex-col gap-gutter-lg">
+        <header class="bc-hero-banner rounded-md p-gutter-md lg:p-gutter-lg border border-light-outline-variant dark:border-dark-outline-variant flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-md">
+          <div class="flex items-start sm:items-center gap-gutter-md">
+            <!-- BioSpeak AI Custom Animal Acoustic Logo -->
+            <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-light-primary via-light-primary-container to-light-secondary text-white flex items-center justify-center shrink-0 shadow-md" aria-label="BioSpeak AI Animal Acoustic Logo">
+              <svg viewBox="0 0 44 44" class="w-9 h-9" fill="none">
+                <!-- Stylized Fox/Dog Ears & Head -->
+                <path d="M11 17L8 7l9 5h10l9-5-3 10c2 2.8 2.8 6.2 2 9.5C33.8 32.2 28.6 36 22 36s-11.8-3.8-13-9.5c-.8-3.3 0-6.7 2-9.5z" fill="currentColor" opacity="0.22"/>
+                <path d="M11 17L8 7l9 5h10l9-5-3 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Eyes -->
+                <circle cx="17" cy="21" r="1.8" fill="currentColor"/>
+                <circle cx="27" cy="21" r="1.8" fill="currentColor"/>
+                <!-- Acoustic Soundwave Mouth/Pulse -->
+                <path d="M14 28.5h2.5l2-4 2.5 7 2.5-7 2 4H30" stroke="#9DEDEC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex flex-wrap items-center gap-2">
+                <h1 class="font-headline text-headline-lg">BioSpeak AI — Behavioural &amp; Acoustic Lab</h1>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container font-mono text-mono-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-light-success dark:bg-dark-success animate-pulse"></span>
+                  48 kHz Engine
+                </span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Evidence-based interpretation of animal sounds and body movements. Does not claim literal human-language conversation.
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <label for="lang-select" class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Language:</label>
+            <select id="lang-select" onchange="showToast('BioSpeak response language set to ' + this.value)" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low font-body text-body-md px-gutter-sm py-gutter-xs">
+              <option>English</option>
+              <option>हिन्दी (Hindi)</option>
+              <option>ಕನ್ನಡ (Kannada)</option>
+              <option>தமிழ் (Tamil)</option>
+            </select>
+          </div>
+        </header>
+
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-stretch">
+          <!-- Left: Species, Capture & Live Frequency Analyzer -->
+          <article class="xl:col-span-7 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+            <!-- 1. Species Selection -->
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h2 class="font-headline text-headline-sm">1. Select Species or Identify via Camera</h2>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-body text-label-md">Camera ID ready</span>
+              </div>
+              <div id="species-pills" class="flex flex-wrap gap-gutter-sm">
+                <button type="button" onclick="selectSpecies('Indian Pariah Dog', this)" class="species-pill px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-md">Indian Pariah Dog</button>
+                <button type="button" onclick="selectSpecies('Domestic Cat', this)" class="species-pill px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-md">Domestic Cat</button>
+                <button type="button" onclick="selectSpecies('Bird / Avian', this)" class="species-pill px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-md">Bird / Avian</button>
+                <button type="button" onclick="selectSpecies('Indigenous Cattle', this)" class="species-pill px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-md">Indigenous Cattle</button>
+                <button type="button" onclick="selectSpecies('Wildlife', this)" class="species-pill px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-md">Wildlife</button>
+              </div>
+            </div>
+
+            <!-- 2. Capture & Input -->
+            <div class="flex flex-col gap-gutter-sm">
+              <h2 class="font-headline text-headline-sm">2. Capture Frequency or Upload Media</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <button type="button" id="btn-mic" onclick="toggleMicrophoneCapture()" class="bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-md flex items-center gap-gutter-sm text-left hover:bg-light-surface-container transition-colors">
+                  <span class="w-10 h-10 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">mic</span>
+                  </span>
+                  <div>
+                    <p id="mic-btn-title" class="font-body text-label-lg">Open Microphone</p>
+                    <p id="mic-btn-sub" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Record live frequency</p>
+                  </div>
+                </button>
+
+                <label class="cursor-pointer bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-md flex items-center gap-gutter-sm text-left hover:bg-light-surface-container transition-colors">
+                  <input type="file" accept="audio/*" class="hidden" onchange="handleMediaUpload(this, 'audio')" />
+                  <span class="w-10 h-10 rounded bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload_file</span>
+                  </span>
+                  <div>
+                    <p class="font-body text-label-lg">Upload Audio</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">WAV, MP3, M4A</p>
+                  </div>
+                </label>
+
+                <button type="button" onclick="triggerSampleFrequency('camera')" class="bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-md flex items-center gap-gutter-sm text-left hover:bg-light-surface-container transition-colors">
+                  <span class="w-10 h-10 rounded bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_camera</span>
+                  </span>
+                  <div>
+                    <p class="font-body text-label-lg">Open Camera</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Species ID &amp; posture</p>
+                  </div>
+                </button>
+
+                <label class="cursor-pointer bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-md flex items-center gap-gutter-sm text-left hover:bg-light-surface-container transition-colors">
+                  <input type="file" accept="video/*" class="hidden" onchange="handleMediaUpload(this, 'video')" />
+                  <span class="w-10 h-10 rounded bg-light-tertiary dark:bg-dark-tertiary text-light-on-tertiary dark:text-dark-on-tertiary flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">video_file</span>
+                  </span>
+                  <div>
+                    <p class="font-body text-label-lg">Upload Video</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Gait &amp; body movement</p>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Live Acoustic Frequency Analyzer & Send-to-AI Trigger -->
+            <div class="bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">graphic_eq</span>
+                  <span class="font-body text-label-lg">Acoustic Frequency Telemetry</span>
+                </div>
+                <div class="flex items-center gap-gutter-sm">
+                  <span id="freq-readout" class="font-mono text-mono-md text-light-primary dark:text-dark-primary tabular-nums px-2 py-0.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">540 Hz • Peak</span>
+                  <button type="button" onclick="sendFrequencyToAI()" class="inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-container font-body text-label-md">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">send</span>
+                    <span>Analyze &amp; Send to AI</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Frequency Spectrum Canvas -->
+              <canvas id="frequency-canvas" width="600" height="84" class="w-full h-20 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant"></canvas>
+
+              <div class="flex flex-wrap items-center justify-between gap-gutter-xs text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span>Presets:</span>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" onclick="applyFrequencyPreset('26 Hz', 'Domestic Cat', 'Steady low-frequency purr cadence')" class="px-2 py-0.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm hover:border-light-primary">26 Hz Purr</button>
+                  <button type="button" onclick="applyFrequencyPreset('540 Hz', 'Indian Pariah Dog', 'High-pitched whine + hind-limb weight shift')" class="px-2 py-0.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm hover:border-light-primary">540 Hz Whine</button>
+                  <button type="button" onclick="applyFrequencyPreset('1,420 Hz', 'Bird / Avian', 'Rapid alert trill with wing-tuck')" class="px-2 py--0.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm hover:border-light-primary">1.4 kHz Trill</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Character / Mascot Loader Slot (Visible when frequency -> AI Assistant is active) -->
+            <div id="biospeak-mascot-loader-slot" class="hidden"></div>
+
+            <!-- Latest Clinical Observation Result -->
+            <div id="biospeak-latest-result" class="bg-light-surface-container-low dark:bg-dark-surface-container rounded p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span id="biospeak-record-label" class="font-mono text-mono-md text-light-primary dark:text-dark-primary tabular-nums">BS-2026-089 • Indian Pariah Dog (540 Hz)</span>
+                <span class="font-body text-label-md text-light-success dark:text-dark-success">Evidence-based</span>
+              </div>
+              <p id="biospeak-interpretation-text" class="font-body text-body-md">
+                Possible behavioural interpretation: Short, high-pitched whines (540 Hz) paired with weight-shifting off the right hind limb suggest localized discomfort or caution. Approach slowly and avoid sudden handling.
+              </p>
+            </div>
+          </article>
+
+          <!-- Right: BioSpeak AI Assistant Q&A -->
+          <article class="xl:col-span-5 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md flex-1 min-h-0">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h2 class="font-headline text-headline-sm">3. Ask BioSpeak AI Assistant</h2>
+                <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">Dr. Vayu Online</span>
+              </div>
+
+              <div id="biospeak-chat-thread" class="bg-light-surface-container-low dark:bg-dark-surface-container rounded p-gutter-md flex flex-col gap-gutter-sm max-h-[420px] overflow-y-auto">
+                <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-sm flex flex-col gap-gutter-xs">
+                  <span class="font-body text-label-md text-light-primary dark:text-dark-primary">BioSpeak AI</span>
+                  <p class="font-body text-body-sm">Keep a calm 2-metre buffer, offer clean water nearby without cornering, and route a rescue report if the limp worsens.</p>
+                </div>
+                <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-sm flex flex-col gap-gutter-xs">
+                  <span class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">You</span>
+                  <p class="font-body text-body-sm">Are flattened ears a sign of aggression or fear here?</p>
+                </div>
+                <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-sm flex flex-col gap-gutter-xs">
+                  <span class="font-body text-label-md text-light-primary dark:text-dark-primary">BioSpeak AI</span>
+                  <p class="font-body text-body-sm">Combined with lowered tail carriage and weight-shifting, flattened ears most commonly indicate defensive caution or pain rather than offensive aggression.</p>
+                </div>
+              </div>
+            </div>
+
+            <form onsubmit="handleBioSpeakChatSubmit(event)" class="flex gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <input id="biospeak-chat-input" type="text" placeholder="Ask about behaviour, frequency, or safe care..." class="flex-1 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low font-body text-body-md px-gutter-sm py-gutter-xs" />
+              <button type="submit" id="biospeak-ask-btn" class="px-gutter-md py-gutter-xs rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg hover:bg-light-primary-container">Ask</button>
+            </form>
+          </article>
+        </section>
+      </section>
+
+      <!-- ==================== VIEW 3: BIOMAP ==================== -->
+      <section id="view-biomap" class="bc-view hidden flex flex-col gap-gutter-lg">
+        <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-headline-lg">BioMap — Nearby Shelters, Vet Clinics &amp; NGOs</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Search by city, area, or PIN code, or enable location to discover verified animal-welfare centres.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <input id="biomap-search" type="text" value="Bengaluru • 560038" oninput="filterBioMap()" aria-label="Search by city, area, or PIN code" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low font-body text-body-md px-gutter-sm py-gutter-xs" />
+            <button type="button" onclick="showToast('Location calibrated to Indiranagar, Bengaluru (560038).')" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">my_location</span>
+              <span>Use My Location</span>
+            </button>
+          </div>
+        </header>
+
+        <div id="biomap-filters" class="flex flex-wrap gap-gutter-xs">
+          <button type="button" onclick="setBioMapCategory('All', this)" class="biomap-cat px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-md">All Centres (6)</button>
+          <button type="button" onclick="setBioMapCategory('Shelter', this)" class="biomap-cat px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-md">Animal Shelters</button>
+          <button type="button" onclick="setBioMapCategory('Vet', this)" class="biomap-cat px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-md">Vet Hospitals</button>
+          <button type="button" onclick="setBioMapCategory('Gaushala', this)" class="biomap-cat px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-md">Gaushalas</button>
+          <button type="button" onclick="setBioMapCategory('Wildlife', this)" class="biomap-cat px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-md">Bird &amp; Wildlife</button>
+        </div>
+
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-stretch">
+          <div class="xl:col-span-7 bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">12.9716° N, 77.6412° E • 8 km radius</span>
+              <span id="biomap-count-label" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Showing 6 centres</span>
+            </div>
+            <div id="biomap-markers-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-gutter-md"></div>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Privacy control: Sensitive wildlife rehabilitation coordinates are generalized to ward level.
+            </p>
+          </div>
+
+          <article id="biomap-selected-card" class="xl:col-span-5 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md"></article>
+        </section>
+      </section>
+
+      <!-- ==================== VIEW 4: RESCUE REPORTS ==================== -->
+      <section id="view-rescue" class="bc-view hidden flex flex-col gap-gutter-lg">
+        <header class="pb-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg">Nearby Animal Discovery &amp; Rescue Reports</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            View nearby animals needing food, care, or adoption, and route urgent rescue reports to verified organisations.
+          </p>
+        </header>
+
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+          <div class="xl:col-span-7 flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-sm">Active Nearby Reports &amp; Feeding Locations</h2>
+            <div id="rescue-feed-list" class="flex flex-col gap-gutter-md"></div>
+          </div>
+
+          <form onsubmit="submitRescueReport(event)" class="xl:col-span-5 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-sm">Submit Animal Assistance Report</h2>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="rep-species" class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Species</label>
+                <input id="rep-species" required type="text" placeholder="Dog, Cat, Bird" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container font-body text-body-md px-gutter-sm py-gutter-xs" />
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="rep-status" class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Condition</label>
+                <select id="rep-status" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container font-body text-body-md px-gutter-sm py-gutter-xs">
+                  <option>Injured</option>
+                  <option>Abandoned</option>
+                  <option>In danger</option>
+                  <option>Needs food / water</option>
+                </select>
+              </div>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="rep-location" class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Approximate Location &amp; Time</label>
+              <input id="rep-location" required type="text" placeholder="Area, landmark, or PIN code" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container font-body text-body-md px-gutter-sm py-gutter-xs" />
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="rep-desc" class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Situation Description</label>
+              <textarea id="rep-desc" required rows="3" placeholder="Describe visible injuries, behaviour, or immediate hazards..." class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container font-body text-body-md px-gutter-sm py-gutter-xs"></textarea>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Urgent reports auto-route to verified rescue organisations. Exact wildlife locations are never exposed publicly.
+            </p>
+            <button type="submit" class="px-gutter-md py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg hover:bg-light-primary-container">Submit &amp; Route Report</button>
+          </form>
+        </section>
+      </section>
+
+      <!-- ==================== VIEW 5: NGO DIRECTORY & BIOHELP ==================== -->
+      <section id="view-ngo" class="bc-view hidden flex flex-col gap-gutter-lg">
+        <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-headline-lg">Kaveri Stray Care Trust — Profile &amp; BioHelp</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Indiranagar, Bengaluru • Dogs, Cats &amp; Community Animal Care • Official Donations &amp; Volunteering
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container font-body text-label-md self-start shrink-0">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">verified</span>
+            <span>Verified organisation</span>
+          </span>
+        </header>
+
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+          <article class="xl:col-span-5 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-sm">Verification &amp; Donation Transparency</h2>
+            <ul class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant font-body text-body-sm">
+              <li class="py-gutter-xs flex justify-between gap-gutter-sm"><span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Trust / Sec 8 Reg</span><span class="font-mono tabular-nums">BLR-IV-2019-00412</span></li>
+              <li class="py-gutter-xs flex justify-between gap-gutter-sm"><span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">NGO Darpan ID</span><span class="font-mono tabular-nums">KA/2021/0284912</span></li>
+              <li class="py-gutter-xs flex justify-between gap-gutter-sm"><span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">AWBI Recognition</span><span class="text-light-success dark:text-dark-success font-bold">Checked (Active)</span></li>
+              <li class="py-gutter-xs flex justify-between gap-gutter-sm"><span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">12AB &amp; 80G Status</span><span class="text-light-success dark:text-dark-success font-bold">80G Eligible</span></li>
+              <li class="py-gutter-xs flex justify-between gap-gutter-sm"><span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">FCRA Status</span><span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Domestic INR only</span></li>
+            </ul>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant bg-light-surface-container-low dark:bg-dark-surface-container rounded p-gutter-sm">
+              Disclosure: Registration or NGO Darpan records confirm legal filing only and do not guarantee operational quality. BioConnect directs financial gifts to the NGO's verified official payment link rather than holding funds.
+            </p>
+          </article>
+
+          <article class="xl:col-span-7 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-sm">BioHelp — Accepted Donations &amp; Volunteering</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="bg-light-surface-container-low dark:bg-dark-surface-container rounded p-gutter-md flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-md text-light-primary dark:text-dark-primary">1. Food Donations</span>
+                <p class="font-body text-body-sm">Accepts: 12 kg Puppy Starter Kibble, Renal Wet Cat Food. Drop-off: 10:00–17:00.</p>
+              </div>
+              <div class="bg-light-surface-container-low dark:bg-dark-surface-container rounded p-gutter-md flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-md text-light-primary dark:text-dark-primary">2. Medical Supplies</span>
+                <p class="font-body text-body-sm">Accepts: Sterile cotton rolls, Betadine, tick-collar packs (unopened only).</p>
+              </div>
+              <div class="bg-light-surface-container-low dark:bg-dark-surface-container rounded p-gutter-md flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-md text-light-primary dark:text-dark-primary">3. Essential Supplies</span>
+                <p class="font-body text-body-sm">Accepts: Steel water bowls (10 pcs), cotton bedding, kennel disinfectant.</p>
+              </div>
+              <div class="bg-light-surface-container-low dark:bg-dark-surface-container rounded p-gutter-md flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-md text-light-primary dark:text-dark-primary">4. Volunteering Shifts</span>
+                <p class="font-body text-body-sm">Open: Morning kennel cleaning (Sat 08:00), Adoption drive desk (Sun 11:00).</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Official Recipient: Kaveri Stray Care Trust • Instant 80G receipt</span>
+              <button type="button" onclick="showToast('Opening verified official payment portal for Kaveri Stray Care Trust...')" class="px-gutter-md py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg hover:bg-light-primary-container">Donate via Official NGO Link</button>
+            </div>
+          </article>
+        </section>
+      </section>
+
+      <!-- ==================== VIEW 6: COMMUNITY ==================== -->
+      <section id="view-community" class="bc-view hidden flex flex-col gap-gutter-lg">
+        <header class="pb-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+          <div>
+            <h1 class="font-headline text-headline-lg">Community &amp; Animal Welfare Network</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Rescue updates, adoption opportunities, volunteering events, and responsible care guides.
+            </p>
+          </div>
+          <button type="button" onclick="openCommunityModal()" class="px-gutter-md py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg self-start shrink-0">Post Welfare Update</button>
+        </header>
+
+        <section id="community-cards-grid" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch"></section>
+      </section>
+
+      <!-- ==================== VIEW 7: LOGIN / REGISTRATION ==================== -->
+      <section id="view-auth" class="bc-view hidden flex items-center justify-center py-gutter-xl">
+        <div class="w-full max-w-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+          <header class="flex flex-col items-center text-center gap-gutter-sm">
+            <div class="w-12 h-12 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">medical_services</span>
+            </div>
+            <h1 class="font-headline text-headline-lg">Sign in to BioConnect</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Connect with BioSpeak AI, nearby verified shelters, and community animal welfare reports.
+            </p>
+          </header>
+
+          <button type="button" onclick="completeSignIn('Ananya Rao')" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-primary dark:text-dark-primary border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_circle</span>
+            <span class="font-body text-label-lg">Continue with Google (OAuth 2.0)</span>
+          </button>
+
+          <div class="flex items-center gap-gutter-sm">
+            <div class="flex-1 h-px bg-light-outline-variant dark:bg-dark-outline-variant"></div>
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">or use email</span>
+            <div class="flex-1 h-px bg-light-outline-variant dark:bg-dark-outline-variant"></div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-xs bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-xs rounded">
+            <button type="button" onclick="toggleAuthMode('login')" id="tab-login" class="py-gutter-xs rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-primary dark:text-dark-primary font-body text-label-md">Sign In</button>
+            <button type="button" onclick="toggleAuthMode('register')" id="tab-register" class="py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-md">Create Account</button>
+          </div>
+
+          <form onsubmit="handleAuthSubmit(event)" class="flex flex-col gap-gutter-md">
+            <div id="register-name-row" class="hidden flex-col gap-gutter-xs">
+              <label for="auth-name" class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Full Name</label>
+              <input id="auth-name" type="text" placeholder="Ananya Rao" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container font-body text-body-md px-gutter-md py-gutter-sm" />
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="auth-email" class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Email Address</label>
+              <input id="auth-email" type="email" required placeholder="ananya.rao@gmail.com" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container font-body text-body-md px-gutter-md py-gutter-sm" />
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="auth-password" class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Password</label>
+              <input id="auth-password" type="password" required placeholder="Enter your password" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container font-body text-body-md px-gutter-md py-gutter-sm" />
+            </div>
+            <button type="submit" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-container font-body text-label-lg">
+              <span id="auth-submit-label">Sign In Securely</span>
+            </button>
+          </form>
+
+          <footer class="pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">shield_lock</span>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Protected with OAuth 2.0 session security. Your location is never shared publicly without consent.
+            </p>
+          </footer>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Generic Modal Container -->
+  <div id="app-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-gutter-md">
+    <div class="w-full max-w-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <h3 id="modal-title" class="font-headline text-headline-sm">Details</h3>
+        <button type="button" onclick="closeModal()" aria-label="Close modal" class="w-8 h-8 rounded flex items-center justify-center hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="modal-body" class="flex flex-col gap-gutter-sm"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification (Top-Right so it never overlaps Mascot Loader or chat controls) -->
+  <div id="app-toast" class="hidden pointer-events-none fixed top-4 right-4 z-50 max-w-sm px-gutter-md py-gutter-sm rounded-md bg-light-inverse-surface dark:bg-dark-inverse-surface text-light-inverse-on-surface dark:text-dark-inverse-on-surface font-body text-body-md shadow-lg border border-light-outline-variant"></div>
+
+  <script src="mascot-loader.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
